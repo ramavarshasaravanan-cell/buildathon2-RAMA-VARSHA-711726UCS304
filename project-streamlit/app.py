@@ -1,59 +1,91 @@
-"""
-My Buildathon 2 project (Streamlit)
-TODO: change this line to your project name
-
-Run (terminal inside the project-streamlit folder):
-    streamlit run app.py
-
-This boilerplate already works: you type something, click Add, and it shows a list.
-Keep the 7-part structure, and replace the example parts with YOUR idea.
-"""
 import streamlit as st
 
-# ---------- 1. Page setup ----------
-# TODO: your app's name and an emoji
-st.set_page_config(page_title="My Project", page_icon="🚀")
+# Page Configuration
+st.set_page_config(
+    page_title="Digital Learning",
+    page_icon="📚",
+    layout="wide"
+)
 
-
-# ---------- 2. Memory (session_state) ----------
-# Everything your app must REMEMBER between clicks goes here.
-# (Remember: every click reruns this whole file from the top.)
-# TODO: add what your app needs, e.g. st.session_state.score = 0
+# Session State
 if "entries" not in st.session_state:
     st.session_state.entries = []
 
-
-# ---------- 3. Sidebar (optional) ----------
+# Sidebar
 with st.sidebar:
-    st.header("About")
-    st.write("TODO: one line about your app, and your name")
+    st.header("📚 Digital Learning")
+    st.write("Welcome to Digital Learning App!")
+    st.write("Learn Anytime, Anywhere.")
 
+    menu = st.selectbox(
+        "Choose an Option",
+        ["Home", "Courses", "Study Materials", "Quiz", "About"]
+    )
 
-# ---------- 4. Title ----------
-st.title("🚀 My Project")
-st.caption("TODO: say in one sentence what your app does")
+# Main Title
+st.title("📚 Digital Learning")
+st.caption("Learn, Explore and Grow with Digital Education.")
 
+st.divider()
 
-# ---------- 5. Inputs ----------
-# TODO: replace with your inputs (text_input, number_input, selectbox, slider...)
-text = st.text_input("Type something")
+if menu == "Home":
+    st.header("Welcome to Digital Learning!")
+    st.write(
+        "Digital Learning is an online educational platform "
+        "that helps students learn new skills and gain knowledge."
+    )
 
+    st.subheader("Our Features")
+    st.write("📖 Easy Learning Materials")
+    st.write("💻 Online Courses")
+    st.write("📝 Practice Quizzes")
+    st.write("🎯 Improve Your Knowledge")
 
-# ---------- 6. Action + logic ----------
-# TODO: replace with what should happen when the user clicks
-if st.button("Add"):
-    if text:
-        st.session_state.entries.append(text)
-        st.success(f"Added: {text}")
-    else:
-        st.warning("Please type something first.")
+elif menu == "Courses":
+    st.header("Available Courses")
 
+    courses = [
+        "Python Programming",
+        "Web Development",
+        "Computer Basics",
+        "Artificial Intelligence"
+    ]
 
-# ---------- 7. Output ----------
-# TODO: show your results: st.write, st.metric, st.table, st.bar_chart...
-st.subheader("Your items")
-if st.session_state.entries:
-    for number, item in enumerate(st.session_state.entries, start=1):
-        st.write(f"{number}. {item}")
-else:
-    st.info("Nothing yet. Add something above!")
+    for course in courses:
+        st.write("📘 " + course)
+
+elif menu == "Study Materials":
+    st.header("Study Materials")
+    st.write("Select your subject to learn.")
+
+    subject = st.selectbox(
+        "Choose Subject",
+        ["Python", "Computer Science", "Mathematics"]
+    )
+
+    st.success("You selected: " + subject)
+
+elif menu == "Quiz":
+    st.header("Simple Quiz")
+
+    answer = st.radio(
+        "Which language is used for Python programming?",
+        ["Python", "HTML", "CSS", "SQL"]
+    )
+
+    if st.button("Submit Answer"):
+        if answer == "Python":
+            st.success("Correct Answer! 🎉")
+        else:
+            st.error("Try Again!")
+
+elif menu == "About":
+    st.header("About Us")
+    st.write(
+        "Digital Learning provides a simple and easy way "
+        "for students to access educational resources online."
+    )
+
+st.divider()
+st.write("© 2026 Digital Learning | Learn Every Day!")
+
